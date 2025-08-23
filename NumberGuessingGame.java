@@ -1,0 +1,30 @@
+
+package lec5baitap;
+import java.util.Random;
+import java.util.Scanner;
+
+public class NumberGuessingGame {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        Random random = new Random();
+
+        int secretNumber = random.nextInt(100) + 1;
+        int guess = 0;
+
+        System.out.println("=== Number Guessing Game ===");
+        System.out.println("I have chosen a number between 1 and 100.");
+
+        while (guess != secretNumber) {
+            System.out.print("Your guess: ");
+            guess = scanner.nextInt();
+
+            if (guess > secretNumber) {
+                System.out.println("Your number is higher than the secret number.");
+            } else if (guess < secretNumber) {
+                System.out.println("Your number is lower than the secret number.");
+            } else {
+                System.out.println("🎉 Congratulations! You guessed the number: " + secretNumber);
+            }
+        }
+    }
+}
